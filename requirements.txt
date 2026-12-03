@@ -1,0 +1,7 @@
+# Dependencias de ejecución (solo las que necesita el servidor Shiny).
+# Los recursos ya están compilados en index.html / index_files, así que no se
+# necesitan pyproj, tifffile ni Pillow en el despliegue.
+shiny==1.8.0
+pandas==3.1.0
+numpy==2.5.4
+openpyxl==3.1.5

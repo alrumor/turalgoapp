@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: sevilla-visibilidad-v2
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
