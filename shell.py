@@ -90,7 +90,7 @@ def build_shell(meta: dict) -> str:
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <path d="M5 17.5 12 5l7 12.5" stroke="#fff" stroke-width="1.25" opacity=".55"/>
-          <circle cx="12" cy="5" r="2.15" fill="#E4572E"/>
+          <circle cx="12" cy="5" r="2.15" fill="#9C3B2E"/>
           <circle cx="5" cy="17.5" r="1.9" fill="#fff"/>
           <circle cx="19" cy="17.5" r="1.9" fill="#fff"/>
           <path d="M12 7.2v5.3" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.5 1.7" opacity=".7"/>
@@ -566,7 +566,7 @@ def build_shell(meta: dict) -> str:
       causalidad. «Un solo mapa» vuelve a la vista original sin perder los filtros.</p>
       <p><strong>Paletas.</strong> Las rampas secuenciales y divergentes se aplican a las clases y a la leyenda del mismo
       mapa. Las opciones Viridis, Cividis y Okabe–Ito están pensadas para daltonismo. La inversión cambia mapa y leyenda
-      a la vez. «Auto» elige una rampa cálida secuencial y reserva la divergente para variables que cruzan cero. En las
+      a la vez. «Auto» elige una rampa secuencial azul y reserva la divergente para variables que cruzan cero. En las
       variables categóricas se ofrecen paletas cualitativas: el color identifica la etiqueta, no su orden.</p>
 
       <h3>Exportación</h3>
@@ -664,7 +664,7 @@ def build_shell(meta: dict) -> str:
 
 <script id="app-meta" type="application/json">{meta_json}</script>
 <noscript>
-  <div style="position:fixed;inset:0;display:grid;place-items:center;background:#f5f1e8;font-family:Segoe UI,sans-serif;padding:24px;text-align:center">
+  <div style="position:fixed;inset:0;display:grid;place-items:center;background:#eef1f3;font-family:'IBM Plex Sans','Segoe UI',sans-serif;padding:24px;text-align:center">
     <div><strong>Esta aplicación necesita JavaScript.</strong><br>Actívalo para visualizar el mapa interactivo.</div>
   </div>
 </noscript>

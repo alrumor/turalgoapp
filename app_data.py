@@ -314,12 +314,12 @@ CATEGORICAL_META: list[dict[str, Any]] = [
         "label": "Categoría del recurso",
         "short": "Categoría",
         "colors": {
-            "Hotel": "#2A6F97",
-            "Atracción Turística": "#E4572E",
-            "Restauración": "#2A9D8F",
-            "Apartamento": "#B08968",
+            "Hotel": "#1F4E79",
+            "Atracción Turística": "#9C3B2E",
+            "Restauración": "#3D6B5A",
+            "Apartamento": "#8A7A5A",
         },
-        "fallback": "#7A8785",
+        "fallback": "#8A8F94",
         "note": None,
     },
     {
@@ -327,12 +327,12 @@ CATEGORICAL_META: list[dict[str, Any]] = [
         "label": "Origen del recurso",
         "short": "Origen",
         "colors": {
-            "Tripadvisor": "#2A6F97",
-            "TripAdvisor": "#8FC1D4",
-            "Publicidad": "#E9C46A",
-            "Intruso": "#9B5DE5",
+            "Tripadvisor": "#1F4E79",
+            "TripAdvisor": "#7FA3C0",
+            "Publicidad": "#8A7A5A",
+            "Intruso": "#6B5B8A",
         },
-        "fallback": "#7A8785",
+        "fallback": "#8A8F94",
         "note": (
             "«Tripadvisor» y «TripAdvisor» son la misma fuente con distinta capitalización "
             "en el origen de los datos. Se muestran por separado para no alterar el dataset."
@@ -343,13 +343,13 @@ CATEGORICAL_META: list[dict[str, Any]] = [
         "label": "Destino final en la búsqueda",
         "short": "Destino final",
         "colors": {
-            "Invisibles": "#6C757D",
-            "Anuncios": "#E9C46A",
-            "Google Maps Libre": "#2A9D8F",
-            "Local Pack": "#2A6F97",
-            "Google Maps Forzado": "#E4572E",
+            "Invisibles": "#61656A",
+            "Anuncios": "#8A7A5A",
+            "Google Maps Libre": "#3D6B5A",
+            "Local Pack": "#1F4E79",
+            "Google Maps Forzado": "#9C3B2E",
         },
-        "fallback": "#7A8785",
+        "fallback": "#8A8F94",
         "note": "Clasificación de la visibilidad efectiva del recurso en los resultados de búsqueda.",
     },
 ]
