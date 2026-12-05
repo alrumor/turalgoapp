@@ -1691,168 +1691,6 @@ main.content,
 
 
 
-.brand {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 11px;
-
-  min-width: 0;
-
-}
-
-
-
-.brand-mark {
-
-  width: 38px;
-
-  height: 38px;
-
-  border-radius: 6px;
-
-  background: var(--ink);
-
-  display: grid;
-
-  place-items: center;
-
-  flex: 0 0 auto;
-
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-
-}
-
-
-
-.brand-mark svg {
-
-  width: 22px;
-
-  height: 22px;
-
-}
-
-
-
-.brand-text {
-
-  min-width: 0;
-
-}
-
-
-
-.brand-kicker {
-
-  display: block;
-
-  font-size: 9px;
-
-  line-height: 1;
-
-  font-weight: 650;
-
-  letter-spacing: 0.15em;
-
-  text-transform: uppercase;
-
-  color: var(--accent);
-
-  margin-bottom: 4px;
-
-  white-space: nowrap;
-
-}
-
-
-
-.brand h1 {
-
-  font-size: 17px;
-
-  line-height: 1.1;
-
-  font-weight: 650;
-
-  letter-spacing: -0.022em;
-
-  white-space: nowrap;
-
-  overflow: hidden;
-
-  text-overflow: ellipsis;
-
-}
-
-
-
-.brand-title-short {
-
-  display: none;
-
-}
-
-
-
-.appbar-mid {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  min-width: 0;
-
-  margin-left: 4px;
-
-}
-
-
-
-.dataset-pill {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 6px;
-
-  height: 26px;
-
-  padding: 0 10px;
-
-  border-radius: 6px;
-
-  background: var(--surface-2);
-
-  border: 1px solid var(--line);
-
-  font-size: 10.5px;
-
-  color: var(--muted);
-
-  white-space: nowrap;
-
-}
-
-
-
-.dataset-pill b {
-
-  color: var(--ink-2);
-
-  font-weight: 650;
-
-  font-variant-numeric: tabular-nums;
-
-}
-
-
-
 .appbar-actions {
 
   display: flex;
@@ -2238,6 +2076,18 @@ main.content,
   position: relative;
 
   z-index: 25;
+
+}
+
+
+
+@media (min-width: 941px) {
+
+  .app-shell.panel-hidden .sidebar {
+
+    display: none;
+
+  }
 
 }
 
@@ -4508,6 +4358,76 @@ input[type="range"].simple-range::-moz-range-thumb {
   flex-direction: column;
 
   gap: 6px;
+
+}
+
+
+
+.panel-toggle {
+
+  position: absolute;
+
+  top: 50%;
+
+  left: 0;
+
+  z-index: 620;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 26px;
+
+  height: 54px;
+
+  padding: 0;
+
+  border: 1px solid rgba(23, 24, 26, 0.14);
+
+  border-left: 0;
+
+  border-radius: 0 6px 6px 0;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(8px);
+
+  color: var(--ink-2);
+
+  box-shadow: 0 2px 10px rgba(23, 24, 26, 0.09);
+
+  transform: translateY(-50%);
+
+  transition: background 0.15s ease;
+
+}
+
+
+
+.panel-toggle:hover {
+
+  background: #fff;
+
+}
+
+
+
+.panel-toggle svg {
+
+  width: 15px;
+
+  height: 15px;
+
+  transition: transform 0.2s ease;
+
+}
+
+
+
+.app-shell.panel-hidden .panel-toggle svg {
+
+  transform: rotate(180deg);
 
 }
 
@@ -7349,14 +7269,6 @@ td.col-name {
 
 @media (max-width: 1220px) {
 
-  .appbar-mid {
-
-    display: none;
-
-  }
-
-
-
   .sidebar {
 
     flex-basis: 336px;
@@ -7374,6 +7286,14 @@ td.col-name {
   .only-mobile {
 
     display: inline-grid !important;
+
+  }
+
+
+
+  .panel-toggle {
+
+    display: none !important;
 
   }
 
@@ -7455,14 +7375,6 @@ td.col-name {
 
 
 
-  .brand h1 {
-
-    font-size: 15.5px;
-
-  }
-
-
-
   .info-card {
 
     width: 300px;
@@ -7484,60 +7396,6 @@ td.col-name {
     gap: 9px;
 
     padding: 0 10px;
-
-  }
-
-
-
-  .brand-mark {
-
-    width: 32px;
-
-    height: 32px;
-
-    border-radius: 5px;
-
-  }
-
-
-
-  .brand-mark svg {
-
-    width: 19px;
-
-    height: 19px;
-
-  }
-
-
-
-  .brand-kicker {
-
-    font-size: 8px;
-
-  }
-
-
-
-  .brand h1 {
-
-    font-size: 14px;
-
-  }
-
-
-
-  .brand-title-long {
-
-    display: none;
-
-  }
-
-
-
-  .brand-title-short {
-
-    display: inline;
 
   }
 
@@ -8897,7 +8755,6 @@ td.col-name {
 
 /* Titulares con la misma voz editorial que el portafolio. */
 
-.brand h1,
 .sidebar-head h2,
 .drawer-head h2,
 .export-head h2,
@@ -10607,6 +10464,10 @@ L.HeatLayer=(L.Layer?L.Layer:L.Class).extend({initialize:function(t,i){this._lat
       openExportBtn: $("#openExportBtn"),
 
       openSidebarBtn: $("#openSidebarBtn"),
+
+      panelToggleBtn: $("#panelToggleBtn"),
+
+      appShell: $("#appShell"),
 
       sideCloseBtn: $("#sideCloseBtn"),
 
@@ -14498,6 +14359,34 @@ L.HeatLayer=(L.Layer?L.Layer:L.Class).extend({initialize:function(t,i){this._lat
 
 
 
+    function setPanelHidden(hidden) {
+
+      if (!ui.appShell) return;
+
+      ui.appShell.classList.toggle("panel-hidden", hidden);
+
+      if (ui.panelToggleBtn) {
+
+        const description = hidden
+
+          ? "Mostrar el panel de análisis"
+
+          : "Ocultar el panel de análisis";
+
+        ui.panelToggleBtn.setAttribute("aria-expanded", String(!hidden));
+
+        ui.panelToggleBtn.setAttribute("aria-label", description);
+
+        ui.panelToggleBtn.title = description;
+
+      }
+
+      setTimeout(invalidateMaps, 60);
+
+    }
+
+
+
     function closeAllOverlays() {
 
       closeDrawer(ui.dataDrawer, true);
@@ -17428,6 +17317,10 @@ L.HeatLayer=(L.Layer?L.Layer:L.Class).extend({initialize:function(t,i){this._lat
 
       on(ui.openSidebarBtn, "click", openSidebar);
 
+      on(ui.panelToggleBtn, "click", () => {
+        setPanelHidden(!ui.appShell.classList.contains("panel-hidden"));
+      });
+
       on(ui.sideCloseBtn, "click", () => closeSidebar());
 
       $$("[data-close-drawer]").forEach((btn) => {
@@ -18063,35 +17956,15 @@ L.HeatLayer=(L.Layer?L.Layer:L.Class).extend({initialize:function(t,i){this._lat
 
 
   <header class="appbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewbox="0 0 24 24" fill="none">
-          <path d="M5 17.5 12 5l7 12.5" stroke="#fff" stroke-width="1.25" opacity=".55"></path>
-          <circle cx="12" cy="5" r="2.15" fill="#9c3b2e"></circle>
-          <circle cx="5" cy="17.5" r="1.9" fill="#fff"></circle>
-          <circle cx="19" cy="17.5" r="1.9" fill="#fff"></circle>
-          <path d="M12 7.2v5.3" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.5 1.7" opacity=".7"></path>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <span class="brand-kicker">Turismo · algoritmos · territorio</span>
-        <h1><span class="brand-title-long">Visibilidad algorítmica · Sevilla</span><span class="brand-title-short">Visibilidad · Sevilla</span></h1>
-      </div>
-    </div>
-
-    <div class="appbar-mid">
-      <span class="dataset-pill"><b data-fact="rows">142</b> recursos · <b data-fact="cols">33</b> campos · hoja H1234</span>
-    </div>
-
+    <span class="conn" id="connStatus" data-state="connecting" title="Estado de la conexión con el servidor Shiny">
+      <i></i><span>Conectando</span>
+    </span>
     <div class="appbar-actions">
-      <span class="conn" id="connStatus" data-state="connecting" title="Estado de la conexión con el servidor Shiny">
-        <i></i><span>Conectando</span>
-      </span>
-      <button type="button" class="btn ghost" id="openMethodBtn" title="Abrir la ficha metodológica">
-        <svg><use href="#i-book"></use></svg><span>Metodología</span>
-      </button>
       <button type="button" class="btn ghost" id="openExportBtn" title="Componer y descargar un mapa PNG">
         <svg><use href="#i-download"></use></svg><span>Exportar</span>
+      </button>
+      <button type="button" class="btn ghost" id="openMethodBtn" title="Abrir la ficha metodológica">
+        <svg><use href="#i-book"></use></svg><span>Metodología</span>
       </button>
       <button type="button" class="btn primary" id="openDataBtn" title="Explorar la tabla de datos completa">
         <svg><use href="#i-table"></use></svg><span>Datos</span><span class="badge" id="dataCount">142</span>
@@ -18382,6 +18255,10 @@ L.HeatLayer=(L.Layer?L.Layer:L.Class).extend({initialize:function(t,i){this._lat
     </aside>
 
     <main class="map-panel" id="mapPanel" aria-label="Mapa interactivo de recursos">
+      <button type="button" class="panel-toggle" id="panelToggleBtn" aria-controls="sidebar" aria-expanded="true" title="Ocultar el panel de análisis" aria-label="Ocultar el panel de análisis">
+        <svg><use href="#i-chevron-left"></use></svg>
+      </button>
+
       <div class="map-grid" id="mapGrid">
         <section class="map-pane" id="mapPaneA" aria-label="Mapa A">
           <div id="map"></div>

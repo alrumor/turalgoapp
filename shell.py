@@ -86,35 +86,15 @@ def build_shell(meta: dict) -> str:
   {ICONS}
 
   <header class="appbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M5 17.5 12 5l7 12.5" stroke="#fff" stroke-width="1.25" opacity=".55"/>
-          <circle cx="12" cy="5" r="2.15" fill="#9C3B2E"/>
-          <circle cx="5" cy="17.5" r="1.9" fill="#fff"/>
-          <circle cx="19" cy="17.5" r="1.9" fill="#fff"/>
-          <path d="M12 7.2v5.3" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.5 1.7" opacity=".7"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <span class="brand-kicker">Turismo · algoritmos · territorio</span>
-        <h1><span class="brand-title-long">Visibilidad algorítmica · Sevilla</span><span class="brand-title-short">Visibilidad · Sevilla</span></h1>
-      </div>
-    </div>
-
-    <div class="appbar-mid">
-      <span class="dataset-pill"><b data-fact="rows">142</b> recursos · <b data-fact="cols">33</b> campos · hoja H1234</span>
-    </div>
-
+    <span class="conn" id="connStatus" data-state="connecting" title="Estado de la conexión con el servidor Shiny">
+      <i></i><span>Conectando</span>
+    </span>
     <div class="appbar-actions">
-      <span class="conn" id="connStatus" data-state="connecting" title="Estado de la conexión con el servidor Shiny">
-        <i></i><span>Conectando</span>
-      </span>
-      <button type="button" class="btn ghost" id="openMethodBtn" title="Abrir la ficha metodológica">
-        <svg><use href="#i-book"/></svg><span>Metodología</span>
-      </button>
       <button type="button" class="btn ghost" id="openExportBtn" title="Componer y descargar un mapa PNG">
         <svg><use href="#i-download"/></svg><span>Exportar</span>
+      </button>
+      <button type="button" class="btn ghost" id="openMethodBtn" title="Abrir la ficha metodológica">
+        <svg><use href="#i-book"/></svg><span>Metodología</span>
       </button>
       <button type="button" class="btn primary" id="openDataBtn" title="Explorar la tabla de datos completa">
         <svg><use href="#i-table"/></svg><span>Datos</span><span class="badge" id="dataCount">142</span>
@@ -378,6 +358,10 @@ def build_shell(meta: dict) -> str:
     </aside>
 
     <main class="map-panel" id="mapPanel" aria-label="Mapa interactivo de recursos">
+      <button type="button" class="panel-toggle" id="panelToggleBtn" aria-controls="sidebar" aria-expanded="true" title="Ocultar el panel de análisis" aria-label="Ocultar el panel de análisis">
+        <svg><use href="#i-chevron-left"/></svg>
+      </button>
+
       <div class="map-grid" id="mapGrid">
         <section class="map-pane" id="mapPaneA" aria-label="Mapa A">
           <div id="map"></div>
