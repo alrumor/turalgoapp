@@ -4,4 +4,5 @@
 shiny==1.8.0
 pandas==3.1.0
 numpy==2.5.4
-openpyxl==3.1.5
+# openpyxl solo hace falta en local para regenerar Dataset_TFG.pkl con
+# `python precompute.py` a partir del Excel; el servidor lee el pickle.

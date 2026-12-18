@@ -21,9 +21,16 @@ import pandas as pd
 APP_DIR = Path(__file__).resolve().parent
 # En el despliegue el dataset viaja junto a la app; en local se busca en la
 # carpeta padre.
-DATASET_PATH = APP_DIR / "Dataset_TFG.xlsx"
-if not DATASET_PATH.exists():
-    DATASET_PATH = APP_DIR.parent / "Dataset_TFG.xlsx"
+# `Dataset_TFG.pkl` lo genera `precompute.py` a partir del Excel: cargarlo al
+# arrancar evita importar openpyxl y parsear el xlsx en cada despertar.
+PICKLE_PATH = APP_DIR / "Dataset_TFG.pkl"
+if not PICKLE_PATH.exists():
+    PICKLE_PATH = APP_DIR.parent / "Dataset_TFG.pkl"
+EXCEL_PATH = APP_DIR / "Dataset_TFG.xlsx"
+if not EXCEL_PATH.exists():
+    EXCEL_PATH = APP_DIR.parent / "Dataset_TFG.xlsx"
+DATASET_PATH = PICKLE_PATH if PICKLE_PATH.exists() else EXCEL_PATH
+SOURCE_NAME = "Dataset_TFG.xlsx"
 SHEET_NAME = "H1234"
 
 CATEGORICAL_FIELDS = ("categoria", "origen", "Destino_Final")
@@ -404,7 +411,7 @@ class AppData:
         coords_dup = int(self.df.duplicated(subset=["Latitud", "Longitud"]).sum())
         missing_total = int(self.df.isna().sum().sum())
         return {
-            "source": DATASET_PATH.name,
+            "source": SOURCE_NAME,
             "sheet": SHEET_NAME,
             "rows": self.total,
             "cols": int(self.df.shape[1]),
@@ -716,7 +723,10 @@ def _validate(df: pd.DataFrame) -> None:
 def load_data() -> AppData:
     if not DATASET_PATH.exists():
         raise FileNotFoundError(f"No se encuentra el dataset: {DATASET_PATH}")
-    df = pd.read_excel(DATASET_PATH, sheet_name=SHEET_NAME, engine="openpyxl")
+    if DATASET_PATH.suffix.lower() == ".pkl":
+        df = pd.read_pickle(DATASET_PATH)
+    else:
+        df = pd.read_excel(DATASET_PATH, sheet_name=SHEET_NAME, engine="openpyxl")
     _validate(df)
     return AppData(df)
 
